@@ -24,5 +24,25 @@ public class RecordStore {
         boolean removed = records.removeIf(r -> r.id == id);
         System.out.println(removed ? "Deleted record ID " + id : "Record not found.");
     }
+    public double getTotalExpense(){
+        double total = 0;
+        for (Record r : records){
+            total += r.amount;
+        }
+        return total;
+    }
+    public void searchByCategory(String category) {
+        boolean found = false;
+        for (Record r : records){
+            if (r.category.equalsIgnoreCase(category)){
+                System.out.println(r);
+                found = true;
+            }
+        }
+
+        if (!found){
+            System.out.println("Is category me koi expense nhi mila.");
+        }
+    }
 }
 
